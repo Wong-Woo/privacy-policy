@@ -1,0 +1,29 @@
+# ================================================================
+#  이 파일만 수정하면 됩니다. push 하면 페이지가 자동으로 생성됩니다.
+# ================================================================
+
+# ── 공통 정보 (모든 앱에 적용) ──────────────────────────────
+developer: "우창엽"              # 개발자 / 개인정보 보호책임자
+email: "you@example.com"         # 문의 이메일
+effective_date: "2026-11-29"     # 기본 시행일 (앱별로 덮어쓸 수 있음)
+
+# ── 앱 목록 ─────────────────────────────────────────────────
+#  id     : 주소에 쓰일 이름 (영문 소문자·숫자·하이픈) → /privacy-policy/<id>/
+#  name   : 앱 이름 (한글 가능)
+#  types  : 앱이 사용하는 서비스. 아무것도 안 쓰면 [] (= 개인정보 수집 없음)
+#             admob               광고 (Google AdMob)
+#             firebase-analytics  사용 통계 (Google Analytics for Firebase)
+#             crashlytics         오류 로그 (Firebase Crashlytics)
+#             firebase-auth       회원가입·로그인 (Firebase Authentication)
+#  effective_date / developer / email : (선택) 이 앱만 다른 값을 쓸 때
+
+apps:
+  - id: sample-app
+    name: "Sample App"
+    types: []
+
+  # 예시: 광고 + 통계를 쓰는 앱
+  # - id: my-timer
+  #   name: "심플 타이머"
+  #   types: [admob, firebase-analytics]
+  #   effective_date: "2027-01-15"

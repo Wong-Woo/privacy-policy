@@ -1,0 +1,91 @@
+<h1>{{app}} 隐私政策</h1>
+<p class="meta">生效日期：{{date}}</p>
+
+<p>{{developer}}（以下简称“开发者”）尊重并保护 {{app}}（以下简称“本应用”）用户的隐私。本政策说明本应用如何处理您的信息。</p>
+
+<h2>我们收集的信息</h2>
+{{#unless collects}}
+<p>本应用<strong>不收集任何个人信息</strong>。本应用无需注册或登录，不会将您的姓名、电子邮箱、电话号码、位置信息或设备标识符等任何个人信息发送至开发者的服务器或任何第三方。本应用未集成任何用于广告、分析或追踪的第三方 SDK。</p>
+{{/unless}}
+{{#if collects}}
+<p>本应用会处理以下信息。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>类别</th><th>收集的信息</th><th>使用目的</th><th>保存期限</th></tr></thead>
+<tbody>
+{{#if firebase-auth}}<tr><td>账号</td><td>电子邮箱、姓名（昵称）、账号 ID、登录记录</td><td>识别用户、登录及提供服务</td><td>直至注销账号</td></tr>{{/if}}
+{{#if admob}}<tr><td>广告</td><td>广告标识符（Android 广告 ID、iOS IDFA）、设备信息、IP 地址、广告展示和点击记录</td><td>投放广告及衡量广告效果</td><td>依照 Google 的保存政策</td></tr>{{/if}}
+{{#if firebase-analytics}}<tr><td>使用统计</td><td>应用实例 ID、使用记录（页面浏览、事件）、设备信息（型号、操作系统、语言）、大致位置（国家/城市级别）</td><td>分析使用情况并改进服务</td><td>最长 14 个月</td></tr>{{/if}}
+{{#if crashlytics}}<tr><td>崩溃分析</td><td>崩溃日志、崩溃时的设备状态、设备信息（型号、操作系统）、安装 ID</td><td>分析错误原因并提高稳定性</td><td>90 天</td></tr>{{/if}}
+</tbody></table></div>
+<p>上述信息在您使用本应用时自动收集{{#if firebase-auth}}，或在您注册账号时由您主动提供{{/if}}。开发者不会将其用于上述目的以外的用途。</p>
+{{/if}}
+
+<h2>设备本地数据</h2>
+<p>使用本应用过程中产生的设置等数据保存在您的设备上，开发者无法访问这些数据。卸载本应用后，相关数据也将被删除。</p>
+
+<h2>设备权限</h2>
+<p>如本应用请求设备权限，该权限仅用于提供相应功能，由此获取的信息不会传输到设备之外。您可以随时在设备设置中撤销权限。</p>
+
+<h2>第三方共享与委托处理</h2>
+{{#unless collects}}
+<p>由于本应用不收集个人信息，因此不会向第三方提供或委托第三方处理任何个人信息。</p>
+{{/unless}}
+{{#if collects}}
+<p>开发者不会出售或向第三方提供您的个人信息。但为提供本应用的功能，我们委托以下服务处理相关信息：</p>
+<ul>
+{{#if admob}}<li><strong>Google AdMob</strong>（Google LLC）— 广告投放</li>{{/if}}
+{{#if firebase-analytics}}<li><strong>Google Analytics for Firebase</strong>（Google LLC）— 使用统计</li>{{/if}}
+{{#if crashlytics}}<li><strong>Firebase Crashlytics</strong>（Google LLC）— 崩溃分析</li>{{/if}}
+{{#if firebase-auth}}<li><strong>Firebase Authentication</strong>（Google LLC）— 身份验证及账号管理</li>{{/if}}
+</ul>
+<p>详情请参阅 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a>{{#if admob}}及 <a href="https://policies.google.com/technologies/ads?hl=zh-CN">Google 广告相关政策</a>{{/if}}。</p>
+{{/if}}
+
+{{#if collects}}
+<h2>信息的跨境传输</h2>
+<p>使用上述服务时，您的信息可能会被传输至美国及 Google LLC 数据中心所在的其他国家/地区进行处理。信息在您使用本应用时通过网络传输。</p>
+{{/if}}
+
+{{#if admob}}
+<h2>个性化广告</h2>
+<p>本应用通过 Google AdMob 展示广告，并可能使用广告标识符展示基于兴趣的广告。您可以通过以下方式关闭：</p>
+<ul>
+<li>Android：设置 &gt; 隐私（或 Google）&gt; 广告 &gt; 删除或重置广告 ID</li>
+<li>iOS：设置 &gt; 隐私与安全性 &gt; 跟踪 &gt; 关闭本应用的跟踪</li>
+</ul>
+{{/if}}
+
+{{#if collects}}
+<h2>信息的保存与删除</h2>
+<p>保存期限届满或处理目的已实现后，开发者将及时删除相关个人信息。由第三方服务保存的信息将依照其政策删除。</p>
+{{/if}}
+
+<h2>儿童隐私</h2>
+{{#unless collects}}
+<p>本应用不收集包括儿童在内的任何用户的个人信息。</p>
+{{/unless}}
+{{#if collects}}
+<p>本应用不面向不满十四周岁的儿童，也不会故意收集其个人信息。如发现收集了此类信息，我们将及时删除。</p>
+{{/if}}
+
+<h2>您的权利</h2>
+{{#unless collects}}
+<p>开发者不持有您的任何个人信息，因此不存在可供查阅、更正或删除的信息。您可以随时通过清除应用数据或卸载本应用来删除设备上的数据。</p>
+{{/unless}}
+{{#if collects}}
+<p>您可以随时通过下方邮箱要求查阅、更正、删除您的个人信息或限制其处理，我们将及时处理。{{#if firebase-auth}}您可以通过应用内的注销功能或发送邮件注销账号，注销后账号信息将被及时删除。{{/if}}卸载本应用后将不再收集任何信息。</p>
+{{/if}}
+
+{{#if collects}}
+<h2>安全保护措施</h2>
+<p>我们通过传输加密（HTTPS/TLS）、最小化访问权限以及使用可信赖的服务提供商等方式保护您的信息。</p>
+{{/if}}
+
+<h2>本政策的变更</h2>
+<p>如本政策发生变更，我们将在本页面公布，变更后的政策自公布之日起生效。</p>
+
+<h2>联系我们</h2>
+<ul>
+<li>开发者：{{developer}}</li>
+<li>电子邮箱：<a href="mailto:{{email}}">{{email}}</a></li>
+</ul>

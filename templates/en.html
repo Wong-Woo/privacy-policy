@@ -1,0 +1,91 @@
+<h1>{{app}} Privacy Policy</h1>
+<p class="meta">Effective date: {{date}}</p>
+
+<p>{{developer}} (“we”, “the developer”) respects your privacy. This policy explains how {{app}} (“the App”) handles your information.</p>
+
+<h2>Information We Collect</h2>
+{{#unless collects}}
+<p>The App <strong>does not collect any personal information</strong>. There is no sign-up or login, and the App does not send any personal data — such as your name, email address, phone number, location or device identifiers — to our servers or to any third party. The App does not include any third-party advertising, analytics or tracking SDKs.</p>
+{{/unless}}
+{{#if collects}}
+<p>The App processes the following information.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Data</th><th>Purpose</th><th>Retention</th></tr></thead>
+<tbody>
+{{#if firebase-auth}}<tr><td>Account</td><td>Email address, name (nickname), account ID, sign-in records</td><td>User identification, sign-in and providing the service</td><td>Until you delete your account</td></tr>{{/if}}
+{{#if admob}}<tr><td>Advertising</td><td>Advertising ID (Android Advertising ID, iOS IDFA), device information, IP address, ad views and clicks</td><td>Serving ads and measuring ad performance</td><td>According to Google’s retention policy</td></tr>{{/if}}
+{{#if firebase-analytics}}<tr><td>Analytics</td><td>App instance ID, usage data (screen views, events), device information (model, OS, language), approximate location (country/city level)</td><td>Understanding usage and improving the App</td><td>Up to 14 months</td></tr>{{/if}}
+{{#if crashlytics}}<tr><td>Crash reports</td><td>Crash logs, device state at the time of the crash, device information (model, OS), installation ID</td><td>Diagnosing errors and improving stability</td><td>90 days</td></tr>{{/if}}
+</tbody></table></div>
+<p>This information is collected automatically while you use the App{{#if firebase-auth}}, or provided by you when you create an account{{/if}}. We do not use it for any purpose other than those listed above.</p>
+{{/if}}
+
+<h2>Data Stored on Your Device</h2>
+<p>Data created while using the App, such as settings, is stored on your device. We cannot access this data. It is deleted when you uninstall the App.</p>
+
+<h2>Device Permissions</h2>
+<p>If the App requests a device permission, it is used solely to provide the related feature, and no information obtained through it is transmitted off your device. You can revoke permissions at any time in your device settings.</p>
+
+<h2>Sharing and Service Providers</h2>
+{{#unless collects}}
+<p>Because the App collects no personal information, nothing is shared with or processed by third parties.</p>
+{{/unless}}
+{{#if collects}}
+<p>We do not sell or share your personal information. To operate the App, we use the following service providers that process data on our behalf:</p>
+<ul>
+{{#if admob}}<li><strong>Google AdMob</strong> (Google LLC) — advertising</li>{{/if}}
+{{#if firebase-analytics}}<li><strong>Google Analytics for Firebase</strong> (Google LLC) — analytics</li>{{/if}}
+{{#if crashlytics}}<li><strong>Firebase Crashlytics</strong> (Google LLC) — crash reporting</li>{{/if}}
+{{#if firebase-auth}}<li><strong>Firebase Authentication</strong> (Google LLC) — sign-in and account management</li>{{/if}}
+</ul>
+<p>For details, see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>{{#if admob}} and <a href="https://policies.google.com/technologies/ads">how Google uses information for advertising</a>{{/if}}.</p>
+{{/if}}
+
+{{#if collects}}
+<h2>International Data Transfers</h2>
+<p>Your information may be transferred to and processed in the United States and other countries where Google LLC or its affiliates operate data centers. It is transmitted over the network while you use the App.</p>
+{{/if}}
+
+{{#if admob}}
+<h2>Personalized Ads</h2>
+<p>The App displays ads through Google AdMob, which may use your advertising ID to show interest-based ads. You can opt out as follows:</p>
+<ul>
+<li>Android: Settings &gt; Privacy (or Google) &gt; Ads &gt; Delete or reset advertising ID</li>
+<li>iOS: Settings &gt; Privacy &amp; Security &gt; Tracking &gt; turn off tracking for the App</li>
+</ul>
+{{/if}}
+
+{{#if collects}}
+<h2>Data Retention and Deletion</h2>
+<p>We delete personal information without delay once the retention period ends or its purpose has been fulfilled. Data held by service providers is deleted according to their policies.</p>
+{{/if}}
+
+<h2>Children’s Privacy</h2>
+{{#unless collects}}
+<p>The App does not collect personal information from anyone, including children under 13.</p>
+{{/unless}}
+{{#if collects}}
+<p>The App is not directed to children under 13, and we do not knowingly collect personal information from them. If we learn that such information has been collected, we will delete it promptly.</p>
+{{/if}}
+
+<h2>Your Rights</h2>
+{{#unless collects}}
+<p>We do not hold any of your personal information, so there is nothing to access, correct or delete on our side. You can delete data stored on your device at any time by clearing the App’s data or uninstalling it.</p>
+{{/unless}}
+{{#if collects}}
+<p>You may request access to, correction or deletion of, or restriction of processing of your personal information at any time by contacting us at the email below.{{#if firebase-auth}} You can delete your account through the in-app account deletion feature or by emailing us; your account data will then be deleted without delay.{{/if}} Uninstalling the App stops any further data collection.</p>
+{{/if}}
+
+{{#if collects}}
+<h2>Security</h2>
+<p>We protect your information by encrypting data in transit (HTTPS/TLS), limiting access, and using reputable service providers.</p>
+{{/if}}
+
+<h2>Changes to This Policy</h2>
+<p>We may update this policy from time to time. Changes will be posted on this page and take effect when posted.</p>
+
+<h2>Contact</h2>
+<ul>
+<li>Developer: {{developer}}</li>
+<li>Email: <a href="mailto:{{email}}">{{email}}</a></li>
+</ul>

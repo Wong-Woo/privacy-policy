@@ -1,0 +1,11 @@
+{
+  "name": "privacy-policy",
+  "private": true,
+  "description": "apps.yml 로 앱별 개인정보 처리방침 페이지를 생성합니다",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

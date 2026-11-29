@@ -48,6 +48,15 @@ html.js [data-lang].active { display: block; }
 section[data-lang] + section[data-lang] { margin-top: 48px; }
 html.js section[data-lang] + section[data-lang] { margin-top: 0; }
 
+/* 조항 번호는 자동으로 매김 (유형에 따라 조항 수가 달라지므로) */
+section[data-lang] { counter-reset: clause; }
+section[data-lang] h2::before { counter-increment: clause; content: counter(clause) ". "; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 520px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); white-space: nowrap; }
+
 .app-list { list-style: none; padding: 0; }
 .app-list li { border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; background: var(--card); }
 .app-list a { font-weight: 600; text-decoration: none; }
