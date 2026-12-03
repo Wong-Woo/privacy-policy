@@ -62,7 +62,18 @@ apps:
 | `firebase-crashlytics` / `FirebaseCrashlytics` | `crashlytics` |
 | `firebase-auth` / `FirebaseAuth` | `firebase-auth` |
 
-### 2-3. 예시: 앱 3개
+### 2-3. 유료 앱이면 `paid: true`
+
+Google Play에서 유료로 팔거나 인앱 결제가 있으면 `paid: true`를 추가합니다. "결제는 Google이 처리하며 개발자는 결제 정보를 받지 않는다"는 **구매** 조항이 들어갑니다. 무료 앱이면 이 줄을 생략합니다.
+
+```yaml
+  - id: mini-games-for-e-reader
+    name: "Mini Games for E-Reader"
+    types: []
+    paid: true
+```
+
+### 2-4. 예시: 앱 3개
 
 ```yaml
 apps:

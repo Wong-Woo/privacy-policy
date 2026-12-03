@@ -99,7 +99,8 @@ const apps = cfg.apps.map((a, i) => {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(`${where}: email 형식이 올바르지 않습니다`);
   if (!dateOk(date)) fail(`${where}: effective_date 는 YYYY-MM-DD 형식이어야 합니다`);
   if (/example\.com$/.test(email)) console.warn(`⚠ ${where}: email 이 예시 주소(${email})입니다`);
-  return { id: a.id, name: String(a.name), types, developer: String(developer), email, date };
+  if (a.paid !== undefined && typeof a.paid !== "boolean") fail(`${where}: paid 는 true 또는 false 여야 합니다`);
+  return { id: a.id, name: String(a.name), types, paid: !!a.paid, developer: String(developer), email, date };
 });
 
 // ── 출력 ───────────────────────────────────────────────────
@@ -112,7 +113,7 @@ for (const f of fs.readdirSync(path.join(ROOT, "assets")))
   fs.copyFileSync(path.join(ROOT, "assets", f), path.join(OUT, "assets", f));
 
 for (const app of apps) {
-  const flags = { collects: app.types.length > 0 };
+  const flags = { collects: app.types.length > 0, paid: app.paid };
   TYPES.forEach((t) => (flags[t] = app.types.includes(t)));
   const vars = { app: app.name, developer: app.developer, email: app.email, date: app.date };
   const sections = LANGS.map(
@@ -127,7 +128,7 @@ for (const app of apps) {
     path.join(OUT, app.id, "index.html"),
     page({ title: `${app.name} 개인정보 처리방침 / Privacy Policy`, desc: `${app.name} Privacy Policy`, assets: "../assets/", body })
   );
-  console.log(`✔ ${app.id}/  ${app.name}  [${app.types.join(", ") || "수집 없음"}]`);
+  console.log(`✔ ${app.id}/  ${app.name}  [${app.types.join(", ") || "수집 없음"}]${app.paid ? " (유료)" : ""}`);
 }
 
 const heads = LANGS.map(

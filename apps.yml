@@ -4,7 +4,7 @@
 
 # ── 공통 정보 (모든 앱에 적용) ──────────────────────────────
 developer: "우창엽"              # 개발자 / 개인정보 보호책임자
-email: "you@example.com"         # 문의 이메일
+email: "97onggi@gmail.com"         # 문의 이메일
 effective_date: "2026-11-29"     # 기본 시행일 (앱별로 덮어쓸 수 있음)
 
 # ── 앱 목록 ─────────────────────────────────────────────────
@@ -15,12 +15,15 @@ effective_date: "2026-11-29"     # 기본 시행일 (앱별로 덮어쓸 수 있
 #             firebase-analytics  사용 통계 (Google Analytics for Firebase)
 #             crashlytics         오류 로그 (Firebase Crashlytics)
 #             firebase-auth       회원가입·로그인 (Firebase Authentication)
+#  paid   : (선택) Google Play 유료 앱 / 인앱 결제가 있으면 true → '구매' 조항 추가
 #  effective_date / developer / email : (선택) 이 앱만 다른 값을 쓸 때
 
 apps:
-  - id: sample-app
-    name: "Sample App"
+  # io.github.wong_woo.mini_games_for_e_reader — 권한·SDK 없음, 완전 오프라인, 유료
+  - id: mini-games-for-e-reader
+    name: "Mini Games for E-Reader"
     types: []
+    paid: true
 
   # 예시: 광고 + 통계를 쓰는 앱
   # - id: my-timer
